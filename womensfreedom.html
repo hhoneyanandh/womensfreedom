@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Womens Freedom — Together</title>
+  <style>
+    :root{
+      --accent: #d6336c;
+      --muted:#555;
+      --bg:#fff;
+      --card:#f8f7fb;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#fff,#fbf6fb);color:#222}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px;max-width:1100px;margin:0 auto}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;padding:8px;background:linear-gradient(135deg,#fff,#ffeef6);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(214,51,108,0.14)}
+    h1{font-size:1.2rem;margin:0}
+    nav a{margin-left:14px;text-decoration:none;color:var(--muted);font-weight:600}
+    main{max-width:1100px;margin:20px auto;padding:12px}
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+    .card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 6px 24px rgba(10,10,10,0.04)}
+    .cta{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+    footer{max-width:1100px;margin:30px auto;padding:12px;color:var(--muted);font-size:0.9rem}
+    @media(min-width:800px){
+      .hero{grid-template-columns:1fr 420px}
+      h1{font-size:1.6rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <!-- simple symbol -->
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <circle cx="12" cy="9" r="3.2" fill="#d6336c"/>
+          <path d="M4 20c2.5-3 6-5 8-5s5.5 2 8 5" stroke="#d6336c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div>
+        <h1>Womens Freedom</h1>
+        <div style="color:var(--muted);font-size:0.9rem">Resources  Community Safety</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#resources">Resources</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#get-involved" class="cta">Get Involved</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="card">
+        <h2>Empower. Protect. Connect.</h2>
+        <p style="color:var(--muted)">A hub for resources, data, and community initiatives that support womens freedom and safety — locally and globally.</p>
+        <div style="margin-top:12px">
+          <a href="#resources" class="cta">Explore resources</a>
+        </div>
+
+        <div class="grid" style="margin-top:18px">
+          <div style="padding:12px">
+            <strong>Helpline</strong>
+            <p style="margin:6px 0;color:var(--muted)">Emergency numbers and local shelters.</p>
+          </div>
+          <div style="padding:12px">
+            <strong>Legal Aid</strong>
+            <p style="margin:6px 0;color:var(--muted)">Free legal clinics and advice.</p>
+          </div>
+          <div style="padding:12px">
+            <strong>Education</strong>
+            <p style="margin:6px 0;color:var(--muted)">Workshops and skill building.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" id="dashboard" aria-label="Quick stats">
+        <h3 style="margin-top:0">Quick stats</h3>
+        <ul style="padding-left:18px;color:var(--muted);margin:8px 0 0 0">
+          <li>Local shelters: <strong>12</strong></li>
+          <li>Active volunteers: <strong>324</strong></li>
+          <li>Events this month: <strong>5</strong></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="resources" style="margin-top:18px">
+      <h3>Resources</h3>
+      <div class="grid" style="margin-top:8px">
+        <div class="card"><strong>Emergency</strong><p style="color:var(--muted)">Hotlines, 24/7 help.</p></div>
+        <div class="card"><strong>Legal</strong><p style="color:var(--muted)">Know your rights guides.</p></div>
+        <div class="card"><strong>Support Groups</strong><p style="color:var(--muted)">Online & local groups.</p></div>
+      </div>
+    </section>
+
+    <section id="get-involved" style="margin-top:18px">
+      <h3>Get involved</h3>
+      <div class="card">
+        <p style="color:var(--muted)">Volunteer, donate, or host an event — small actions make a big difference.</p>
+        <form id="joinForm" onsubmit="event.preventDefault();alert('Thanks — form stub');" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <input name="name" placeholder="Your name" required style="padding:10px;border-radius:8px;border:1px solid #eee;flex:1;min-width:160px">
+          <input name="email" placeholder="Email" type="email" required style="padding:10px;border-radius:8px;border:1px solid #eee;min-width:200px">
+          <button class="cta" type="submit">Join</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span id="year"></span> Womens Freedom — Built with care.
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </footer>
+</body>
+</html>
